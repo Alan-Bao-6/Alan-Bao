@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alan | Aspiring Student & Robotics Club Captain</title>
+
+<style>
+:root{
+    --bg:#f3fbfc;
+    --bg2:#e8f6f8;
+    --primary:#1d6f82;
+    --secondary:#3b95a8;
+    --accent:#68c3c0;
+    --text:#29434e;
+    --white:#ffffff;
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+    --radius:18px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(180deg,var(--bg),var(--bg2));
+    color:var(--text);
+    line-height:1.7;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 3px 15px rgba(0,0,0,.06);
+    z-index:999;
+}
+
+.nav-container{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 25px;
+}
+
+.logo{
+    font-size:1.4rem;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:22px;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--secondary);
+}
+
+/* HERO */
+
+header{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:120px 25px 60px;
+}
+
+.hero{
+    max-width:1100px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.photo-box{
+    display:flex;
+    justify-content:center;
+}
+
+.profile{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    overflow:hidden;
+    background:#dceff3;
+    box-shadow:var(--shadow);
+    border:8px solid white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.profile img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.placeholder{
+    font-size:90px;
+    color:#7caab6;
+}
+
+.hero h1{
+    font-size:3rem;
+    color:var(--primary);
+}
+
+.hero h2{
+    color:var(--secondary);
+    margin:10px 0 20px;
+    font-weight:normal;
+}
+
+.hero p{
+    margin-bottom:25px;
+}
+
+.button{
+    display:inline-block;
+    background:var(--secondary);
+    color:white;
+    padding:12px 22px;
+    border-radius:30px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.button:hover{
+    background:var(--primary);
+}
+
+/* Sections */
+
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:90px 25px;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--primary);
+    margin-bottom:45px;
+    font-size:2rem;
+}
+
+/* Cards */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:28px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    color:var(--secondary);
+    margin-bottom:12px;
+}
+
+/* Contact */
+
+.contact{
+    text-align:center;
+}
+
+.contact-box{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:35px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#d9eef1;
+    color:#4d6a72;
+}
+
+/* Fade */
+
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:none;
+}
+
+/* Mobile */
+
+@media(max-width:850px){
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero h1{
+font-size:2.3rem;
+}
+
+.profile{
+width:230px;
+height:230px;
+}
+
+nav ul{
+gap:12px;
+font-size:.9rem;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.nav-container{
+flex-direction:column;
+gap:10px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="nav-container">
+<div class="logo">Alan</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#activities">Activities</a></li>
+<li><a href="#goals">Goals</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</div>
+</nav>
+
+<header>
+
+<div class="hero">
+
+<div class="photo-box">
+
+<div class="profile">
+
+<img src="photo.jpg" alt="Profile Photo"
+onerror="this.style.display='none';document.getElementById('placeholder').style.display='flex';">
+
+<div id="placeholder" class="placeholder"
+style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">
+👤
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<h1>Alan</h1>
+
+<h2 id="typing"></h2>
+
+<p>
+Welcome to my personal website! I am passionate about learning,
+creating, and exploring new technology. My goal is to become an
+engineer who develops practical solutions that improve everyday life.
+</p>
+
+<a href="#about" class="button">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+<section id="about" class="fade">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="card">
+
+<p>
+
+I am a high school student with a growing passion for engineering,
+technology, and problem-solving. My interest in engineering began
+when I built small electronic projects in class and discovered how
+creative ideas can be transformed into real solutions. Since then,
+I have continued exploring technology through STEM activities,
+independent learning, and hands-on experiences.
+
+</p>
+
+<br>
+
+<p>
+
+Outside the classroom, I enjoy playing video games, talking with
+friends, and learning more about electronics and robotics.
+I believe every challenge is an opportunity to learn something new,
+and I hope to study engineering at university so I can design useful
+technology that improves people's lives.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="skills" class="fade">
+
+<h2 class="section-title">Skills</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>💻 Basic Coding</h3>
+
+<p>
+
+I have experience learning programming fundamentals and enjoy using
+code to understand how technology works and solve simple problems.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🔌 Circuit Building</h3>
+
+<p>
+
+I enjoy creating basic electronic circuits and learning how different
+components work together to build functional projects.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🤝 Teamwork</h3>
+
+<p>
+
+Working with classmates has helped me develop communication,
+collaboration, and problem-solving skills while completing STEM
+projects together.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="activities" class="fade">
+
+<h2 class="section-title">Activities & Background</h2>
+
+<div class="card">
+
+<p>
+
+I actively participate in my school's STEM club, where I work with
+teammates on small engineering and technology projects. Through these
+activities, I have learned how collaboration, creativity, and careful
+planning contribute to successful outcomes. Participating in school
+science events has also introduced me to new ideas and strengthened my
+interest in engineering.
+
+</p>
+
+<br>
+
+<p>
+
+Beyond school activities, I enjoy discussing engineering concepts with
+teachers and friends while continuing to learn through online videos
+about electronics and technology. Every project gives me an opportunity
+to improve my technical knowledge, develop teamwork skills, and become
+a more confident learner who is excited about future engineering
+challenges.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="goals" class="fade">
+
+<h2 class="section-title">Future Goals</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>🎓 University</h3>
+
+<p>
+
+My goal is to study engineering at university and continue building
+strong technical knowledge.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🤖 Innovation</h3>
+
+<p>
+
+I hope to design technology that solves real-world problems and has a
+positive impact on people's lives.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📚 Lifelong Learning</h3>
+
+<p>
+
+I enjoy learning new skills and believe curiosity is the key to
+becoming a successful engineer.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="fade">
+
+<h2 class="section-title">Contact</h2>
+
+<div class="contact-box">
+
+<p>
+
+Thank you for visiting my website.
+
+</p>
+
+<br>
+
+<p>
+
+<b>Email:</b> your-email@example.com
+
+</p>
+
+<p>
+
+<b>GitHub:</b> github.com/yourusername
+
+</p>
+
+<p>
+
+<b>LinkedIn:</b> linkedin.com/in/yourprofile
+
+</p>
+
+<p style="margin-top:20px;">
+(Replace these placeholders with your own contact information.)
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Alan • Personal Portfolio Website
+
+</footer>
+
+<script>
+
+// Typing effect
+
+const text="Aspiring Student & Robotics Club Captain";
+
+let i=0;
+
+function type(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(type,70);
+
+}
+
+}
+
+type();
+
+
+// Fade animations
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+},{threshold:.15});
+
+document.querySelectorAll(".fade").forEach(section=>{
+
+observer.observe(section);
+
+});
+
+</script>
+
+</body>
+</html>
+f
